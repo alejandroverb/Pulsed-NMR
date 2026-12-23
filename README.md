@@ -1,6 +1,6 @@
 # Pulsed NMR: data and analysis
 
-Data and analysis code for our pulsed NMR paper (Alejandro Verbitzky Atencio, Ofek Rav Levit, Sara P. Gandelman; Tel Aviv University).
+Data and analysis code for our pulsed NMR paper (Alejandro Verbitzky Atencio, Ofek Rav Levit).
 We measured the gyromagnetic ratio of the proton and the relaxation times T1, T2 and T2* of seven copper sulfate (CuSO4) solutions, water, glycerin and one unknown sample.
 T1 was measured by inversion recovery, T2 from echo trains (with the Meiboom-Gill setting on) and T2* from the free induction decay (FID).
 Every fitted value and every data graph in the paper is produced by the scripts below from the raw oscilloscope recordings, which the scripts only read.
