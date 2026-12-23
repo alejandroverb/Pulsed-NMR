@@ -1,6 +1,5 @@
 """Shared helpers: file paths, reading the oscilloscope recordings, fit models and plot style."""
 import json
-import re
 from pathlib import Path
 
 import matplotlib
@@ -55,19 +54,12 @@ def mean_sd(values):
     return float(np.mean(values)), float(np.std(values, ddof=1))
 
 
-def load_t1():
-    """T1 recordings: {sample: [(delay in ms, time in ms, voltage in mV), ...]}, only t >= 0."""
-    files = {f"{c}%": DATA / "T1" / f"{c}_ T1.xlsx" for c in CONCENTRATIONS}
-    files.update({"Unknown": DATA / "Unknown T1.xlsx", "Glycerin": DATA / "glyc T1.xlsx"})
+def load_fids():
+    """FIDs of the CuSO4 solutions: {sample: [(time in ms, voltage in mV), ...]}, only t >= 0."""
     out = {}
-    for name, path in files.items():
-        runs = []
-        for title, d in read_sheets(path).items():
-            delay = re.search(r"DT\s*([\d.]+)\s*ms", title)
-            if delay:
-                d = d[d[:, 0] >= 0]
-                runs.append((float(delay.group(1)), d[:, 0] * 1e3, d[:, 1] * 1e3))
-        out[name] = sorted(runs, key=lambda r: r[0])
+    for c in CONCENTRATIONS:
+        recordings = read_sheets(DATA / "T2star" / f"{c}_ FID.xlsx").values()
+        out[f"{c}%"] = [(d[d[:, 0] >= 0, 0] * 1e3, d[d[:, 0] >= 0, 1] * 1e3) for d in recordings]
     return out
 
 

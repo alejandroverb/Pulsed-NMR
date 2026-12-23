@@ -3,11 +3,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import curve_fit
 
-from common import DATA, STYLE, decay, finish, legend_entry, load_t1, load_t2, marker, mean_sd, read_sheets, save
+from common import DATA, STYLE, decay, finish, legend_entry, load_fids, load_t2, marker, mean_sd, read_sheets, save
 
-# CuSO4: the three longest delays of the T1 measurement. Unknown and glycerin: the "star" sheets.
+# CuSO4: the files in data/T2star. Unknown and glycerin: the "star" sheets.
 # Water: the frequency recordings close to resonance (sheet name = frequency in MHz).
-fids = {name: [(t, v) for _, t, v in runs[-3:]] for name, runs in load_t1().items() if name.endswith("%")}
+fids = load_fids()
 _, separate = load_t2()
 fids["Unknown"], fids["Glycerin"] = separate["Unknown"], separate["Glycerin"]
 water = {float(title): d for title, d in read_sheets(DATA / "water freq.xlsx", 3).items()}
