@@ -25,7 +25,7 @@ Each script can also be run on its own; `rates.py` needs the output of `t1.py` a
 | `analysis/t1.py` | FID height against delay, fitted with M0·\|1 − 2·exp(−t/T1)\|. | `T1/`, `Unknown T1.xlsx`, `glyc T1.xlsx` → `results/t1.json`, `figures/T1_CuSO4.pdf`, `figures/T1_unknown_glycerin.pdf` |
 | `analysis/t2.py` | Echo height against time, fitted with M0·exp(−t/T2) + C. | `T2/`, `Unknown T2.xlsx`, `glyc T2.xlsx`, `water T2.xlsx` → `results/t2.json`, `figures/T2_all_materials.pdf` |
 | `analysis/t2star.py` | FID decay, fitted with A·exp(−t/T2\*) + C. | `T1/`, `Unknown T2.xlsx`, `glyc T2.xlsx`, `water freq.xlsx` → `results/t2star.json`, `figures/T2star_all_materials.pdf` |
-| `analysis/rates.py` | 1/T1 and 1/T2 against concentration, with weighted straight-line fits. | `results/t1.json`, `results/t2.json` → `results/rates.json`, `figures/rates_vs_concentration.pdf` |
+| `analysis/rates.py` | 1/T1 and 1/T2 against concentration, with weighted straight-line fits. | `results/t1.json`, `results/t2.json` → `results/rates.json`, `figures/rates_vs_concentration.pdf`, `figures/rate_T2_vs_concentration.pdf` |
 
 ## Data
 
