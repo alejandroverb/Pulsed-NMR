@@ -15,23 +15,6 @@ python3 analysis/run_all.py
 This takes about one minute. The numbers are written to `results/` (JSON) and the graphs to `figures/` (PDF).
 Each script can also be run on its own; `rates.py` needs the output of `t1.py` and `t2.py`.
 
-## Results
-
-| Sample | T1 (s) | T2 (s) | T2* (s) |
-|---|---|---|---|
-| Water | not measured | (1.85 ± 0.10)e-1 | (1.5 ± 0.2)e-5 |
-| 0.125% | (1.56 ± 0.10)e-1 | (1.13 ± 0.21)e-1 | (1.9 ± 0.2)e-5 |
-| 0.25% | (5.96 ± 0.43)e-2 | (5.64 ± 0.17)e-2 | (2.0 ± 0.1)e-5 |
-| 0.5% | (2.36 ± 0.38)e-2 | (2.99 ± 0.05)e-2 | (1.8 ± 0.4)e-5 |
-| 1% | (1.21 ± 0.10)e-2 | (1.36 ± 0.03)e-2 | (2.5 ± 0.2)e-5 |
-| 2% | (7.05 ± 0.60)e-3 | (6.33 ± 0.07)e-3 | (1.8 ± 0.4)e-5 |
-| 4% | (3.28 ± 0.56)e-3 | (3.40 ± 0.06)e-3 | (2.2 ± 0.2)e-5 |
-| 8% | (1.97 ± 0.15)e-3 | (1.23 ± 0.08)e-3 | (1.5 ± 0.3)e-5 |
-| Unknown | (5.16 ± 0.20)e-2 | (4.86 ± 0.54)e-2 | (2.0 ± 0.2)e-5 |
-| Glycerin | (2.11 ± 0.07)e-2 | (1.63 ± 0.03)e-3 | (2.8 ± 0.3)e-5 |
-
-Gyromagnetic ratio: γ/2π = 43.0 ± 0.5 MHz/T.
-
 ## Code
 
 | File | Description | Input → output |
@@ -61,10 +44,39 @@ In the file names `0.125_`, `0.25_` and so on are the CuSO4 concentrations in %.
 
 The file `T2/4_ DT 0.04ms N 70.xlsx` says 0.04 ms, but the echoes in it are 0.1 ms apart, so we used τ = 0.05 ms.
 
-## Analysis choices
+## What we used to get each quantity
 
-* **T1:** the FID height is the maximum between 0.022 and 0.1 ms minus the median after 0.2 ms. The fit is unweighted and uses every measured delay. The detector gives no sign, so the model has an absolute value. The error is the standard error of the fit.
-* **T2:** the echo height is the maximum near each expected echo time minus the median voltage before the first pulse. The first 69 echoes are used (74 for water, 29 for glycerin). Split glycerin echoes are represented by the midpoint of their two peaks. The first echoes of the unknown and glycerin were cut off by the oscilloscope range and are included.
-* **T2\*:** the fit starts 10 μs after the peak of the FID. For the CuSO4 solutions we used the T1 recordings with the three longest delays, and for water the recordings between 15.373 and 15.375 MHz.
-* **Errors of T2 and T2\*:** each of the three recordings is fitted separately. The value is the mean of the three fits and the error is their standard deviation (N − 1).
-* **Error of γ:** standard deviation of the four readings divided by √4.
+**Software:** Python 3 with `openpyxl` (reading the Excel files), `numpy` (calculations), `scipy` (`curve_fit` for the least-squares fits, `find_peaks` for the split echoes of glycerin) and `matplotlib` (graphs).
+
+| Quantity | Measurement | Model |
+|---|---|---|
+| γ | resonance frequency f and magnetic field B | γ/2π = f/B |
+| T1 | 180° pulse, delay t, 90° pulse; the delay is changed | M0·\|1 − 2·exp(−t/T1)\| |
+| T2 | 90° pulse, then a train of 180° pulses, with the Meiboom-Gill setting on | M0·exp(−t/T2) + C |
+| T2\* | decay of the FID after a 90° pulse | A·exp(−t/T2\*) + C |
+| 1/T1 and 1/T2 against concentration | the fitted T1 and T2 of the CuSO4 solutions | straight line a + b·C |
+
+**T1**
+1. Keep only the points from t = 0 on.
+2. FID height = maximum between 0.022 and 0.1 ms, minus the baseline (median after 0.2 ms).
+3. Fit the height against the delay with unweighted least squares, using every measured delay. The model has an absolute value because the detector gives no sign.
+4. Error: standard error of the fit.
+
+**T2**
+1. Baseline = median voltage before the first pulse.
+2. Echo height = maximum near each expected echo time, minus the baseline. In glycerin some echoes are split in two, and we take the midpoint of the two peaks.
+3. Fit each of the three repeats separately, using the first 69 echoes (74 for water, 29 for glycerin). The first echoes of the unknown and glycerin were cut off by the oscilloscope range and are included.
+4. Value: mean of the three fits. Error: their standard deviation (N − 1).
+
+**T2\***
+1. Recordings used: for the CuSO4 solutions, the T1 recordings with the three longest delays; for the unknown and glycerin, the `star` sheets; for water, the frequency recordings between 15.373 and 15.375 MHz.
+2. Fit each recording separately, starting 10 μs after the peak of the FID.
+3. Value and error: as for T2.
+
+**Gyromagnetic ratio**
+1. Calculate f/B for each of the four readings.
+2. Value: mean. Error: standard deviation divided by √4.
+
+**Relaxation rates**
+1. Calculate 1/T, with the error Δ(1/T) = ΔT/T².
+2. Fit a straight line, weighted by these errors.
