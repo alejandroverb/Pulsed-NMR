@@ -1,9 +1,10 @@
 {
   "1/T2": {
     "intercept_per_s": -2.9718305506535283,
-    "intercept_error": 0.5273295409861244,
+    "intercept_error": 1.7468053057444761,
     "slope_per_s_per_percent": 77.66889165720356,
-    "slope_error": 0.7889340153103217,
+    "slope_error": 2.6133831251881756,
+    "reduced_chi_squared": 10.972985426394372,
     "rates_per_s": [
       8.8363567188904,
       17.744369437214303,

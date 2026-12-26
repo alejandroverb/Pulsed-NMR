@@ -70,4 +70,4 @@ The file `T2/4_ DT 0.04ms N 70.xlsx` says 0.04 ms, but the echoes in it are 0.1 
 
 **Relaxation rate**
 1. Calculate 1/T2, with the error Δ(1/T2) = ΔT2/T2².
-2. Fit a straight line, weighted by these errors.
+2. Fit a straight line, weighted by these errors. The points scatter more than their errors, so the errors of the fit are multiplied by the square root of the reduced χ².
