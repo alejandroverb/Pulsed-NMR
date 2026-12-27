@@ -1,0 +1,32 @@
+\documentclass[border=3pt,varwidth=20cm]{standalone}
+\usepackage{amsmath,xcolor,pgfplots}
+\pgfplotsset{compat=1.17,paper/.style={grid=major,grid style={black!10},tick align=inside,title style={font=\normalsize}}}
+\definecolor{sB}{RGB}{30,120,210}
+\definecolor{sO}{RGB}{225,85,25}
+\definecolor{sT}{RGB}{15,150,125}
+\definecolor{sY}{RGB}{205,145,15}
+\definecolor{sP}{RGB}{225,75,140}
+\definecolor{sN}{RGB}{20,140,30}
+\definecolor{sV}{RGB}{105,80,215}
+\definecolor{sG}{RGB}{110,110,110}
+\begin{document}
+\setlength{\textwidth}{17.8cm}
+\begin{tikzpicture}
+\begin{axis}[paper,width=0.47\textwidth,height=6cm,xlabel={CuSO$_4$ concentration (\%)},ylabel={$1/T_1$ (s$^{-1}$)},legend pos=north west,legend style={draw=none,font=\footnotesize},legend cell align=left,title={All concentrations},xmin=0,xmax=8.5,ymin=-10,ymax=800]
+\addplot[sO,thick,dashed,domain=0:8.5,samples=2] {-3.41+76.45*x};
+\addlegendentry{Linear fit}
+\addplot[only marks,sB,mark=*,mark size=2pt,error bars/.cd,y dir=both,y explicit] coordinates {(0.125,6.176) +- (0,0.667)(0.25,15.64) +- (0,0.828)(0.5,31.81) +- (0,3.34)(1,85.77) +- (0,6.02)(2,142.4) +- (0,21.2)(4,297) +- (0,11.5)(8,580.8) +- (0,165)};
+\addlegendentry{CuSO$_4$ solutions}
+\end{axis}
+\end{tikzpicture}\hspace{4mm}
+\begin{tikzpicture}
+\begin{axis}[paper,width=0.47\textwidth,height=6cm,xlabel={CuSO$_4$ concentration (\%)},ylabel={$1/T_1$ (s$^{-1}$)},legend pos=north west,legend style={draw=none,font=\footnotesize},legend cell align=left,title={Zoom on 0 to 1\%},xmin=0,xmax=1.08,ymin=-5,ymax=100]
+\addplot[sO,thick,dashed,domain=0:8.5,samples=2] {-3.41+76.45*x};
+\addlegendentry{Linear fit}
+\addplot[only marks,sB,mark=*,mark size=2pt,error bars/.cd,y dir=both,y explicit] coordinates {(0.125,6.176) +- (0,0.667)(0.25,15.64) +- (0,0.828)(0.5,31.81) +- (0,3.34)(1,85.77) +- (0,6.02)(2,142.4) +- (0,21.2)(4,297) +- (0,11.5)(8,580.8) +- (0,165)};
+\addlegendentry{CuSO$_4$ solutions}
+\addplot[only marks,black,mark=star,mark size=3.5pt,thick] coordinates {(0.308,20.14)};
+\addlegendentry{Unknown}
+\end{axis}
+\end{tikzpicture}
+\end{document}
