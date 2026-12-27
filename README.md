@@ -70,6 +70,7 @@ python3 analysis/run_all.py
 | `t2star.py` | Fit of A·exp(−t/T2\*) + C to the FID | `T2star/`, `water freq.xlsx`, `Unknown T2.xlsx`, `glyc T2.xlsx` | `t2star.json`, `T2star_all_materials.pdf` |
 | `rates.py` | Straight-line fit of 1/T2 against concentration | `t2.json` | `rates.json`, `rate_T2_vs_concentration.pdf` |
 | `field_variation.py` | ΔB from 1/T2\* = 1/T2 + γ·ΔB | `gyromagnetic.json`, `t2.json`, `t2star.json` | `field_variation.json` |
+| `fit_quality.py` | χ²_red and fit errors of T2 and T2\*, and the 1/T2 line with the larger errors | same as `t2.py` and `t2star.py` | `fit_quality.json` |
 | `common.py` | Functions shared by the scripts | | |
 
 **T2:** the echo height is the maximum of the echo minus the median voltage before the first pulse. For a split echo (glycerin), it is the midpoint of the two peaks. The fit uses the first 69 echoes (74 for water, 29 for glycerin).
@@ -77,3 +78,5 @@ python3 analysis/run_all.py
 **T2\*:** the fit starts 10 μs after the peak of the FID. For water, the recordings between 15.373 and 15.375 MHz are used.
 
 **Errors:** T2 and T2\* are the mean and standard deviation of three separate fits. The error of γ is the standard deviation divided by √4. The line is weighted by the errors of 1/T2, and the errors of its slope and intercept are multiplied by √χ²_red.
+
+**χ²_red:** the error of each point is the noise, which is the standard deviation of the voltage before the first pulse (T2) or more than 120 μs after the peak of the FID (T2\*).
