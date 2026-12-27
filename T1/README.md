@@ -55,5 +55,5 @@ installed. Without it, it writes only the `.tex` files. The PDF files are alread
 | Glycerin | 21.1 ± 1.9 |
 
 - 1/T1 = (−4.4 ± 1.0) + (82 ± 5) c, in 1/s, with c in %
-- Unknown sample: 0.298 ± 0.015 %
-- γ/2π = 43.0 ± 0.5 MHz/T
+- Unknown sample: 0.30 ± 0.02 %
+- γ/2π = 42.96 ± 0.50 MHz/T
