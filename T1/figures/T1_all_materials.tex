@@ -1,0 +1,46 @@
+\documentclass[border=3pt,varwidth=20cm]{standalone}
+\usepackage{amsmath,xcolor,pgfplots}
+\pgfplotsset{compat=1.17,paper/.style={grid=major,grid style={black!10},tick align=inside,title style={font=\normalsize}}}
+\definecolor{sB}{RGB}{30,120,210}
+\definecolor{sO}{RGB}{225,85,25}
+\definecolor{sT}{RGB}{15,150,125}
+\definecolor{sY}{RGB}{205,145,15}
+\definecolor{sP}{RGB}{225,75,140}
+\definecolor{sN}{RGB}{20,140,30}
+\definecolor{sV}{RGB}{105,80,215}
+\definecolor{sG}{RGB}{110,110,110}
+\begin{document}
+\setlength{\textwidth}{17.8cm}
+\begin{tikzpicture}
+\begin{semilogxaxis}[paper,width=0.66\textwidth,height=7.2cm,title={$T_1$ recovery for all materials},xmin=0.00007,xmax=0.7,ymin=-0.05,ymax=1.5,xlabel={Delay $t_d$ (s)},ylabel={Signal height / $A$},legend style={at={(1.02,0.5)},anchor=west,draw=none,font=\footnotesize},legend cell align=left]
+\addlegendimage{empty legend}\addlegendentry{\hspace{1.5cm}$T_1$}
+\addplot[sB,thick,forget plot,domain=0.04:0.55,samples=70] {abs(1-2*exp(-x/0.1619))};
+\addplot[only marks,sB,mark=*,mark size=2pt] coordinates {(0.05,0.417)(0.07,0.260)(0.08,0.209)(0.09,0.154)(0.095,0.153)(0.1,0.110)(0.2,0.393)(0.3,0.694)(0.4,0.848)(0.5,0.932)};
+\addlegendentry{0.125\%: $(1.62\pm0.17)\times10^{-1}$~s}
+\addplot[sO,thick,forget plot,domain=0.016:0.22,samples=70] {abs(1-2*exp(-x/0.06393))};
+\addplot[only marks,sO,mark=triangle*,mark size=2pt] coordinates {(0.02,0.432)(0.025,0.323)(0.03,0.223)(0.034,0.180)(0.04,0.133)(0.06,0.217)(0.08,0.408)(0.1,0.583)(0.13,0.751)(0.17,0.849)(0.2,0.950)};
+\addlegendentry{0.25\%: $(6.4\pm0.3)\times10^{-2}$~s}
+\addplot[black,thick,forget plot,domain=0.02:0.22,samples=70] {abs(1-2*exp(-x/0.04966))};
+\addplot[only marks,black,mark=star,mark size=2pt] coordinates {(0.025,0.173)(0.03,0.110)(0.035,0.058)(0.04,0.125)(0.045,0.192)(0.05,0.226)(0.06,0.397)(0.07,0.501)(0.08,0.579)(0.1,0.732)(0.12,0.789)(0.14,0.905)(0.16,0.928)(0.2,1.001)};
+\addlegendentry{Unknown: $(5.0\pm0.3)\times10^{-2}$~s}
+\addplot[sT,thick,forget plot,domain=0.004:0.11,samples=70] {abs(1-2*exp(-x/0.02632))};
+\addplot[only marks,sT,mark=triangle*,mark options={rotate=180},mark size=2pt] coordinates {(0.005,0.201)(0.01,0.435)(0.012,0.380)(0.014,0.245)(0.02,0.062)(0.04,0.454)(0.06,0.820)(0.08,1.027)(0.1,1.123)};
+\addlegendentry{0.5\%: $(2.6\pm0.5)\times10^{-2}$~s}
+\addplot[sG,thick,dashed,forget plot,domain=0.008:0.165,samples=70] {abs(1-2*exp(-x/0.02111))};
+\addplot[only marks,sG,mark=square*,mark size=2pt] coordinates {(0.01,0.234)(0.012,0.130)(0.015,0.051)(0.02,0.204)(0.04,0.690)(0.06,0.861)(0.08,0.932)(0.1,0.968)(0.12,1.005)(0.15,1.056)};
+\addlegendentry{Glycerin: $(2.11\pm0.19)\times10^{-2}$~s}
+\addplot[sY,thick,forget plot,domain=0.004:0.055,samples=70] {abs(1-2*exp(-x/0.01166))};
+\addplot[only marks,sY,mark=square,mark size=2pt] coordinates {(0.005,0.224)(0.007,0.149)(0.01,0.194)(0.012,0.322)(0.014,0.343)(0.018,0.514)(0.02,0.653)(0.03,0.821)(0.04,0.984)(0.05,1.000)};
+\addlegendentry{1\%: $(1.17\pm0.08)\times10^{-2}$~s}
+\addplot[sP,thick,forget plot,domain=0.0024:0.022,samples=70] {abs(1-2*exp(-x/0.007022))};
+\addplot[only marks,sP,mark=+,mark size=2pt] coordinates {(0.003,0.317)(0.004,0.111)(0.005,0.075)(0.008,0.278)(0.01,0.528)(0.012,0.630)(0.016,0.809)(0.02,0.904)};
+\addlegendentry{2\%: $(7.0\pm1.0)\times10^{-3}$~s}
+\addplot[sN,thick,forget plot,domain=8e-05:0.044,samples=70] {abs(1-2*exp(-x/0.003148))};
+\addplot[only marks,sN,mark=x,mark size=2pt] coordinates {(0.0001,0.172)(0.0002,1.382)(0.0005,0.882)(0.0016,0.220)(0.0018,0.037)(0.002,0.060)(0.0026,0.046)(0.003,0.117)(0.0036,0.670)(0.005,0.534)(0.007,0.693)(0.009,0.905)(0.02,1.070)(0.04,1.098)};
+\addlegendentry{4\%: $(3.1\pm0.6)\times10^{-3}$~s}
+\addplot[sV,thick,forget plot,domain=0.0008:0.11,samples=70] {abs(1-2*exp(-x/0.001722))};
+\addplot[only marks,sV,mark=o,mark size=2pt] coordinates {(0.001,0.111)(0.002,0.384)(0.0025,0.557)(0.003,0.659)(0.004,0.764)(0.005,0.838)(0.01,0.986)(0.02,0.968)(0.1,1.097)};
+\addlegendentry{8\%: $(1.7\pm0.5)\times10^{-3}$~s}
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{document}
