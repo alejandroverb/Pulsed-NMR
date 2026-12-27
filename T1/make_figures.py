@@ -56,7 +56,7 @@ def scientific(value, error):
 
 def recovery_figure(samples):
     lines = [r"""\begin{tikzpicture}
-\begin{semilogxaxis}[paper,width=0.66\textwidth,height=7.2cm,title={$T_1$ recovery for all materials},xmin=0.0007,xmax=0.7,ymin=-0.05,ymax=1.15,xlabel={Delay $t_d$ (s)},ylabel={Signal height / $A$},legend style={at={(1.02,0.5)},anchor=west,draw=none,font=\footnotesize},legend cell align=left]
+\begin{semilogxaxis}[paper,width=0.66\textwidth,height=7.2cm,title={$T_1$ recovery for all materials},xmin=0.00007,xmax=0.7,ymin=-0.05,ymax=1.5,xlabel={Delay $t_d$ (s)},ylabel={Signal height / $A$},legend style={at={(1.02,0.5)},anchor=west,draw=none,font=\footnotesize},legend cell align=left]
 \addlegendimage{empty legend}\addlegendentry{\hspace{1.5cm}$T_1$}"""]
     for sample, (colour, marker, name) in STYLE.items():
         r = samples[sample]

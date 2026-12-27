@@ -3,16 +3,15 @@
 1. Is the magnetization fully reversed? All the samples are fitted together, with
    a common factor b (b = 1: full reversal; just after the pulse M = (1 - 2b) M0).
 2. Is the detector linear? Fit with b = 1 and a signal that goes as |M|^p.
-3. The result with the rejected 0.5% point at 5 ms.
-4. The line without one of the solutions each time.
+3. The line without one of the solutions each time.
 
 Run: python checks.py
 """
 import numpy as np
 from scipy.optimize import least_squares
 
-from t1_analysis import (BAD_RECORDINGS, CONCENTRATION, REJECTED, SAMPLES, SOLUTIONS, analyse,
-                         fit_line, load_traces, signal_heights)
+from t1_analysis import (CONCENTRATION, SAMPLES, SOLUTIONS, analyse, fit_line, load_traces,
+                         signal_heights)
 
 
 def joint_fit(data, weights, start, free_b=False, free_power=False):
@@ -46,7 +45,7 @@ def joint_fit(data, weights, start, free_b=False, free_power=False):
 def main():
     traces = load_traces()
     results = analyse(traces)
-    data = {s: signal_heights(traces[s], rejected=REJECTED.get(s, [])) for s in SAMPLES}
+    data = {s: signal_heights(traces[s]) for s in SAMPLES}
     full = {s: np.array([results[s]["A"], results[s]["T1"], results[s]["C"]]) for s in SAMPLES}
     error = {s: results[s]["error"] for s in SAMPLES}
 
@@ -80,13 +79,6 @@ def main():
           f"pulse, chi2 is {chi2_full / chi2_b:.1f} times smaller")
     report("  full reversal, signal ~ |M|^p    ", chi2_power, params_power)
     print(f"      p = {power:.2f}")
-
-    print("\nWith the 0.5% point at 5 ms")
-    with_point = analyse(traces, BAD_RECORDINGS)
-    r = with_point["0.5"]
-    line = fit_line({s: with_point[s]["T1"] for s in SAMPLES}, {s: with_point[s]["error"] for s in SAMPLES})
-    print(f"  T1(0.5%) = {r['T1']:.1f} +- {r['error']:.1f} ms, scatter {r['rms'] / results['0.5']['rms']:.1f} "
-          f"times larger, unknown = {line['unknown']:.3f} %")
 
     print("\nLine without one solution")
     rate = np.array([1e3 / full[s][1] for s in SOLUTIONS])

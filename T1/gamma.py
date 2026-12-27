@@ -20,17 +20,13 @@ def main():
     with open(DATA, newline="") as file:
         rows = list(csv.DictReader(file))
     gamma = np.array([float(r["f0_MHz"]) / float(r["B0_T"]) for r in rows])
-    # Reading 1 is not used: its field is 4.4% low but the frequency did not change.
-    used = np.array([r["used"] == "1" for r in rows])
 
     print("gamma/2pi (MHz/T)")
     for row, value in zip(rows, gamma):
         print(f"  reading {row['reading']}: {value:.2f}")
-    mean, error = mean_and_error(gamma[used])
+    mean, error = mean_and_error(gamma)
     print(f"  result: {mean:.2f} +- {error:.2f}  (accepted: {ACCEPTED})")
     print(f"  gamma = ({mean * 2 * np.pi / 100:.4f} +- {error * 2 * np.pi / 100:.4f}) x 10^8 rad/(s T)")
-    mean, error = mean_and_error(gamma)
-    print(f"  with reading 1: {mean:.1f} +- {error:.1f}")
 
 
 if __name__ == "__main__":

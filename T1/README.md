@@ -26,7 +26,7 @@ installed. Without it, it writes only the `.tex` files. The PDF files are alread
 | `data/T1_<sample>.xlsx` | Oscilloscope traces of the T1 measurement. One sheet for each delay; the delay is in the sheet name (`DT 50ms`). Columns: time (s), detector voltage (V). |
 | `data/gamma.csv` | Resonance frequency and magnetic field of the four readings. |
 | `t1_analysis.py` | Signal heights, fits of T1, errors, line and unknown concentration. Writes `results.json`. |
-| `checks.py` | Partial reversal, detector response, the rejected point, the line without one solution. |
+| `checks.py` | Partial reversal, detector response, the line without one solution. |
 | `gamma.py` | Gyromagnetic ratio. |
 | `make_figures.py` | Figures. |
 
@@ -38,8 +38,7 @@ installed. Without it, it writes only the `.tex` files. The PDF files are alread
   reverses all the magnetization.
 - The error of T1 combines the error of the fit (or the jackknife error, if it is larger)
   with the change of T1 for later time windows.
-- Recordings that are not used: 4% at 0.1, 0.2, 0.5 and 3.6 ms, and 0.5% at 5 ms. The reasons
-  are in `t1_analysis.py`. The files still contain them.
+- All the recordings and all four readings of the magnetic field are used.
 
 ## Results
 
@@ -47,14 +46,14 @@ installed. Without it, it writes only the `.tex` files. The PDF files are alread
 |---|---|
 | 0.125% | 162 ± 17 |
 | 0.25% | 64 ± 3 |
-| 0.5% | 31 ± 3 |
+| 0.5% | 26 ± 5 |
 | 1% | 11.7 ± 0.8 |
 | 2% | 7.0 ± 1.0 |
-| 4% | 3.37 ± 0.13 |
+| 4% | 3.1 ± 0.6 |
 | 8% | 1.7 ± 0.5 |
 | Unknown | 50 ± 3 |
 | Glycerin | 21.1 ± 1.9 |
 
-- 1/T1 = (−3.4 ± 0.8) + (76 ± 3) c, in 1/s, with c in %
-- Unknown sample: 0.31 ± 0.02 %
-- γ/2π = 42.47 ± 0.07 MHz/T
+- 1/T1 = (−4.4 ± 1.0) + (82 ± 5) c, in 1/s, with c in %
+- Unknown sample: 0.298 ± 0.015 %
+- γ/2π = 43.0 ± 0.5 MHz/T

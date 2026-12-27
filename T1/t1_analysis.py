@@ -22,13 +22,6 @@ CONCENTRATION = np.array([float(s) for s in SOLUTIONS])
 WINDOW = (35, 55)
 LATER_WINDOWS = [(35, 65), (40, 70), (45, 80)]  # used for the systematic error
 
-# Recordings that are not used (delay in ms).
-# 4%: the time between the pulses is not the written delay (0.5, 3.6),
-#     or the first pulse is not seen (0.1, 0.2).
-# 0.5%: the 5 ms point does not agree with the other points.
-BAD_RECORDINGS = {"4": [0.1, 0.2, 0.5, 3.6]}
-REJECTED = {**BAD_RECORDINGS, "0.5": [5.0]}
-
 
 def load_traces():
     """Return {sample: {delay in ms: array of (time in s, voltage in V)}}."""
@@ -46,9 +39,9 @@ def load_traces():
     return traces
 
 
-def signal_heights(traces, window=WINDOW, rejected=()):
+def signal_heights(traces, window=WINDOW):
     """Delays (ms) and heights (mV): mean in the window minus the median before the pulse."""
-    delays = np.array(sorted(d for d in traces if d not in rejected))
+    delays = np.array(sorted(traces))
     heights = []
     for delay in delays:
         time, voltage = traces[delay][:, 0] * 1e6, traces[delay][:, 1] * 1e3
@@ -81,15 +74,14 @@ def jackknife_error(delays, heights):
     return np.sqrt((n - 1) / n * np.sum((t1 - t1.mean()) ** 2))
 
 
-def analyse(traces, rejected=REJECTED):
+def analyse(traces):
     """T1 of every sample, with the statistical and systematic errors (ms)."""
     results = {}
     for sample in SAMPLES:
-        skip = rejected.get(sample, [])
-        delays, heights = signal_heights(traces[sample], rejected=skip)
+        delays, heights = signal_heights(traces[sample])
         params, fit_error, rms = fit_recovery(delays, heights)
         statistical = max(fit_error, jackknife_error(delays, heights))
-        later = [fit_recovery(*signal_heights(traces[sample], w, skip))[0][1] for w in LATER_WINDOWS]
+        later = [fit_recovery(*signal_heights(traces[sample], w))[0][1] for w in LATER_WINDOWS]
         systematic = max(abs(t - params[1]) for t in later)
         results[sample] = {
             "delays": delays.tolist(), "heights": heights.tolist(),
