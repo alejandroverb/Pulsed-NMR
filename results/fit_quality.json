@@ -121,20 +121,11 @@
       "15 us": 1.4243199730713702e-05
     }
   },
-  "line_with_larger_errors": {
-    "all": {
-      "slope": 77.64183499705048,
-      "slope_error": 2.441993636805136,
-      "intercept": -2.466255664413563,
-      "intercept_error": 1.1820446987207174,
-      "reduced_chi2": 3.807001648952794
-    },
-    "without 8%": {
-      "slope": 74.0065300083336,
-      "slope_error": 2.61182582645564,
-      "intercept": -1.2554478271630787,
-      "intercept_error": 1.2216567373903457,
-      "reduced_chi2": 0.9094529764726395
-    }
+  "line_without_8_percent": {
+    "slope": 74.0065300083336,
+    "slope_error": 2.61182582645564,
+    "intercept": -1.2554478271630787,
+    "intercept_error": 1.2216567373903457,
+    "reduced_chi2": 0.9094529764726395
   }
 }
