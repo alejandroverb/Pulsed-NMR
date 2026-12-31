@@ -1,4 +1,4 @@
-"""Reduced chi squared of the T2 and T2* fits, fit errors, and the 1/T2 line with the larger errors."""
+"""Reduced chi squared of the T2 and T2* fits, fit errors, and the 1/T2 line without the 8% solution."""
 import numpy as np
 from scipy.optimize import curve_fit
 
@@ -56,17 +56,14 @@ for name, (start, spacing, count) in TIMING.items():
     r = results[name]
     print(f"{name:9s} chi2: T2 {r['T2_reduced_chi2']:.1f}, T2* {r['T2star_reduced_chi2']:.1f}")
 
-c = np.array(CONCENTRATIONS, float)
-rows = [results[f"{x}%"] for x in CONCENTRATIONS]
+c = np.array(CONCENTRATIONS[:-1], float)
+rows = [results[f"{x}%"] for x in CONCENTRATIONS[:-1]]
 T = np.array([r["T2_s"] for r in rows])
-rate = 1 / T
 error = np.array([max(r["T2_standard_deviation_s"], r["T2_fit_error_s"]) for r in rows]) / T**2
-results["line_with_larger_errors"] = {}
-for label, m in (("all", c > 0), ("without 8%", c < 8)):
-    p, cov = curve_fit(lambda x, a, b: a + b * x, c[m], rate[m], sigma=error[m], absolute_sigma=True)
-    chi = (((rate[m] - p[0] - p[1] * c[m]) / error[m]) ** 2).sum() / (m.sum() - 2)
-    results["line_with_larger_errors"][label] = {
-        "slope": p[1], "slope_error": np.sqrt(cov[1, 1]), "intercept": p[0],
-        "intercept_error": np.sqrt(cov[0, 0]), "reduced_chi2": chi}
-    print(f"1/T2 line, larger errors, {label}: slope {p[1]:.1f}, chi2 {chi:.1f}")
+p, cov = curve_fit(lambda x, a, b: a + b * x, c, 1 / T, sigma=error, absolute_sigma=True)
+chi = (((1 / T - p[0] - p[1] * c) / error) ** 2).sum() / (len(c) - 2)
+results["line_without_8_percent"] = {
+    "slope": p[1], "slope_error": np.sqrt(cov[1, 1]), "intercept": p[0],
+    "intercept_error": np.sqrt(cov[0, 0]), "reduced_chi2": chi}
+print(f"1/T2 line without 8%: slope {p[1]:.1f}, chi2 {chi:.1f}")
 save("fit_quality.json", results)

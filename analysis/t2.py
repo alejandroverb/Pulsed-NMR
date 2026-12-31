@@ -49,9 +49,14 @@ for name, (start, spacing, count) in TIMING.items():
     measure = glycerin_heights if name == "Glycerin" else echo_heights
     guess = [500, 2, 5] if name == "Glycerin" else [200, count * spacing / 3, 1]
     repeats = [measure(t, v, start, spacing, count) for t, v in trains[name]]
-    t2 = [curve_fit(decay, x, y, p0=guess, bounds=BOUNDS)[0][1] for x, y in repeats]
-    value, error = mean_sd(t2)
-    results[name] = {"T2_s": value / 1e3, "error_s": error / 1e3, "repeats_s": [q / 1e3 for q in t2],
+    fits = [curve_fit(decay, x, y, p0=guess, bounds=BOUNDS) for x, y in repeats]
+    t2 = [p[1] for p, _ in fits]
+    value, sd = mean_sd(t2)
+    fit_error = float(np.mean([np.sqrt(cov[1, 1]) for _, cov in fits]))
+    error = max(sd, fit_error)
+    results[name] = {"T2_s": value / 1e3, "error_s": error / 1e3,
+                     "standard_deviation_s": sd / 1e3, "fit_error_s": fit_error / 1e3,
+                     "repeats_s": [q / 1e3 for q in t2],
                      "tau_ms": spacing / 2, "echoes_used": count}
     print(f"{name:9s} T2 = {value:.3f} +- {error:.3f} ms")
 
