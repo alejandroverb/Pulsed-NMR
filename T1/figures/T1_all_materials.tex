@@ -9,11 +9,15 @@
 \definecolor{sN}{RGB}{20,140,30}
 \definecolor{sV}{RGB}{105,80,215}
 \definecolor{sG}{RGB}{110,110,110}
+\definecolor{sW}{RGB}{122,82,48}
 \begin{document}
 \setlength{\textwidth}{17.8cm}
 \begin{tikzpicture}
-\begin{semilogxaxis}[paper,width=0.66\textwidth,height=7.2cm,title={$T_1$ recovery for all materials},xmin=0.00007,xmax=0.7,ymin=-0.05,ymax=1.5,xlabel={Delay $t_d$ (s)},ylabel={Signal height / $A$},legend style={at={(1.02,0.5)},anchor=west,draw=none,font=\footnotesize},legend cell align=left]
+\begin{semilogxaxis}[paper,width=0.66\textwidth,height=7.2cm,title={$T_1$ recovery for all materials},xmin=0.00007,xmax=15,ymin=-0.05,ymax=1.5,xlabel={Delay $t_d$ (s)},ylabel={Signal height / $A$},legend style={at={(1.02,0.5)},anchor=west,draw=none,font=\footnotesize},legend cell align=left]
 \addlegendimage{empty legend}\addlegendentry{\hspace{1.5cm}$T_1$}
+\addplot[sW,thick,forget plot,domain=0.08:11,samples=70] {abs(1-2*exp(-x/3.434))};
+\addplot[only marks,sW,mark=diamond*,mark size=2pt] coordinates {(0.1,1.018)(0.6,0.608)(1.2,0.322)(1.8,0.277)(2.4,-0.020)(3.4,0.301)(5,0.509)(10,0.890)};
+\addlegendentry{Water: $3.4\pm0.2$~s}
 \addplot[sB,thick,forget plot,domain=0.04:0.55,samples=70] {abs(1-2*exp(-x/0.1619))};
 \addplot[only marks,sB,mark=*,mark size=2pt] coordinates {(0.05,0.417)(0.07,0.260)(0.08,0.209)(0.09,0.154)(0.095,0.153)(0.1,0.110)(0.2,0.393)(0.3,0.694)(0.4,0.848)(0.5,0.932)};
 \addlegendentry{0.125\%: $(1.62\pm0.17)\times10^{-1}$~s}

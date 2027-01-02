@@ -9,23 +9,28 @@
 \definecolor{sN}{RGB}{20,140,30}
 \definecolor{sV}{RGB}{105,80,215}
 \definecolor{sG}{RGB}{110,110,110}
+\definecolor{sW}{RGB}{122,82,48}
 \begin{document}
 \setlength{\textwidth}{17.8cm}
 \begin{tikzpicture}
 \begin{axis}[paper,width=0.47\textwidth,height=6cm,xlabel={CuSO$_4$ concentration (\%)},ylabel={$1/T_1$ (s$^{-1}$)},legend pos=north west,legend style={draw=none,font=\footnotesize},legend cell align=left,title={All concentrations},xmin=0,xmax=8.5,ymin=-10,ymax=800]
-\addplot[sO,thick,dashed,domain=0:8.5,samples=2] {-4.36+82.17*x};
+\addplot[sO,thick,dashed,domain=0:8.5,samples=2] {0.29+63.85*x};
 \addlegendentry{Linear fit}
 \addplot[only marks,sB,mark=*,mark size=2pt,error bars/.cd,y dir=both,y explicit] coordinates {(0.125,6.176) +- (0,0.667)(0.25,15.64) +- (0,0.828)(0.5,38) +- (0,7.28)(1,85.77) +- (0,6.02)(2,142.4) +- (0,21.2)(4,317.7) +- (0,57.8)(8,580.8) +- (0,165)};
 \addlegendentry{CuSO$_4$ solutions}
+\addplot[only marks,sW,mark=diamond*,mark size=2.5pt] coordinates {(0,0.291)};
+\addlegendentry{Water}
 \end{axis}
 \end{tikzpicture}\hspace{4mm}
 \begin{tikzpicture}
 \begin{axis}[paper,width=0.47\textwidth,height=6cm,xlabel={CuSO$_4$ concentration (\%)},ylabel={$1/T_1$ (s$^{-1}$)},legend pos=north west,legend style={draw=none,font=\footnotesize},legend cell align=left,title={Zoom on 0 to 1\%},xmin=0,xmax=1.08,ymin=-5,ymax=100]
-\addplot[sO,thick,dashed,domain=0:8.5,samples=2] {-4.36+82.17*x};
+\addplot[sO,thick,dashed,domain=0:8.5,samples=2] {0.29+63.85*x};
 \addlegendentry{Linear fit}
 \addplot[only marks,sB,mark=*,mark size=2pt,error bars/.cd,y dir=both,y explicit] coordinates {(0.125,6.176) +- (0,0.667)(0.25,15.64) +- (0,0.828)(0.5,38) +- (0,7.28)(1,85.77) +- (0,6.02)(2,142.4) +- (0,21.2)(4,317.7) +- (0,57.8)(8,580.8) +- (0,165)};
 \addlegendentry{CuSO$_4$ solutions}
-\addplot[only marks,black,mark=star,mark size=3.5pt,thick] coordinates {(0.298,20.14)};
+\addplot[only marks,sW,mark=diamond*,mark size=2.5pt] coordinates {(0,0.291)};
+\addlegendentry{Water}
+\addplot[only marks,black,mark=star,mark size=3.5pt,thick] coordinates {(0.311,20.14)};
 \addlegendentry{Unknown}
 \end{axis}
 \end{tikzpicture}
