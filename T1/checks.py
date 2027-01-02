@@ -3,14 +3,14 @@
 1. Is the magnetization fully reversed? All the samples are fitted together, with
    a common factor b (b = 1: full reversal; just after the pulse M = (1 - 2b) M0).
 2. Is the detector linear? Fit with b = 1 and a signal that goes as |M|^p.
-3. The line without one of the solutions each time.
+3. The line without one of its points (water or a solution) each time.
 
 Run: python checks.py
 """
 import numpy as np
 from scipy.optimize import least_squares
 
-from t1_analysis import (CONCENTRATION, SAMPLES, SOLUTIONS, analyse, fit_line, load_traces,
+from t1_analysis import (CONCENTRATION, LINE_SAMPLES, SAMPLES, analyse, fit_line, load_traces,
                          signal_heights)
 
 
@@ -80,13 +80,13 @@ def main():
     report("  full reversal, signal ~ |M|^p    ", chi2_power, params_power)
     print(f"      p = {power:.2f}")
 
-    print("\nLine without one solution")
-    rate = np.array([1e3 / full[s][1] for s in SOLUTIONS])
-    rate_error = np.array([1e3 * error[s] / full[s][1] ** 2 for s in SOLUTIONS])
-    for i, s in enumerate(SOLUTIONS):
-        keep = np.arange(len(SOLUTIONS)) != i
+    print("\nLine without one point")
+    rate = np.array([1e3 / full[s][1] for s in LINE_SAMPLES])
+    rate_error = np.array([1e3 * error[s] / full[s][1] ** 2 for s in LINE_SAMPLES])
+    for i, s in enumerate(LINE_SAMPLES):
+        keep = np.arange(len(LINE_SAMPLES)) != i
         slope, intercept = np.polyfit(CONCENTRATION[keep], rate[keep], 1, w=1 / rate_error[keep])
-        print(f"  without {s:5s}%: slope = {slope:.1f}, intercept = {intercept:.1f}")
+        print(f"  without {s:5s}: slope = {slope:.1f}, intercept = {intercept:.1f}")
 
 
 if __name__ == "__main__":

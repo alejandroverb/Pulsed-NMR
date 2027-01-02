@@ -15,8 +15,9 @@ from scipy.optimize import least_squares
 
 HERE = Path(__file__).resolve().parent
 SOLUTIONS = ["0.125", "0.25", "0.5", "1", "2", "4", "8"]  # % CuSO4
-SAMPLES = SOLUTIONS + ["glyc", "unknown"]
-CONCENTRATION = np.array([float(s) for s in SOLUTIONS])
+LINE_SAMPLES = ["water"] + SOLUTIONS  # the points of the line; water is 0%
+SAMPLES = LINE_SAMPLES + ["glyc", "unknown"]
+CONCENTRATION = np.array([0.0] + [float(s) for s in SOLUTIONS])
 
 # Time windows (us after the trigger) for the height of the signal.
 WINDOW = (35, 55)
@@ -98,8 +99,8 @@ def fit_line(t1, error):
     t1 and error are dictionaries in ms. The errors of the fit are multiplied by
     sqrt(reduced chi-squared) when it is larger than 1.
     """
-    rate = np.array([1e3 / t1[s] for s in SOLUTIONS])
-    rate_error = np.array([1e3 * error[s] / t1[s] ** 2 for s in SOLUTIONS])
+    rate = np.array([1e3 / t1[s] for s in LINE_SAMPLES])
+    rate_error = np.array([1e3 * error[s] / t1[s] ** 2 for s in LINE_SAMPLES])
     design = np.c_[np.ones(len(rate)), CONCENTRATION]
     covariance = np.linalg.inv(design.T @ (design / rate_error[:, None] ** 2))
     intercept, slope = covariance @ (design.T @ (rate / rate_error**2))
@@ -120,7 +121,7 @@ def fit_line(t1, error):
 def interpolate_unknown(t1):
     """Unknown concentration from its two neighbours only (straight line in log-log)."""
     rates = np.log([1e3 / t1[s] for s in SOLUTIONS])
-    return float(np.exp(np.interp(np.log(1e3 / t1["unknown"]), rates, np.log(CONCENTRATION))))
+    return float(np.exp(np.interp(np.log(1e3 / t1["unknown"]), rates, np.log(CONCENTRATION[1:]))))  # without water
 
 
 def main():
@@ -135,7 +136,7 @@ def main():
         rate, rate_error = 1e3 / r["T1"], 1e3 * r["error"] / r["T1"] ** 2
         print(f"{s:8s} {len(r['delays']):2d}   {r['T1']:7.2f} +- {r['error']:5.2f}   "
               f"{rate:7.2f} +- {rate_error:6.2f}   {max(r['delays']) / r['T1']:.1f}")
-    print(f"\n1/T1 = ({line['intercept']:.1f} +- {line['intercept_error']:.1f}) + "
+    print(f"\n1/T1 = ({line['intercept']:.2f} +- {line['intercept_error']:.2f}) + "
           f"({line['slope']:.1f} +- {line['slope_error']:.1f}) c,  "
           f"reduced chi-squared = {line['chi2_red']:.2f}")
     print(f"unknown sample: {line['unknown']:.3f} +- {line['unknown_error']:.3f} %")

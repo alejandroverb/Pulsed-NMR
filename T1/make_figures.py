@@ -17,6 +17,7 @@ OUT = HERE / "figures"
 
 # sample: (colour, marker, name), in the order of the legend
 STYLE = {
+    "water": ("sW", "diamond*", "Water"),
     "0.125": ("sB", "*", r"0.125\%"),
     "0.25": ("sO", "triangle*", r"0.25\%"),
     "unknown": ("black", "star", "Unknown"),
@@ -39,6 +40,7 @@ HEADER = r"""\documentclass[border=3pt,varwidth=20cm]{standalone}
 \definecolor{sN}{RGB}{20,140,30}
 \definecolor{sV}{RGB}{105,80,215}
 \definecolor{sG}{RGB}{110,110,110}
+\definecolor{sW}{RGB}{122,82,48}
 \begin{document}
 \setlength{\textwidth}{17.8cm}
 """
@@ -51,12 +53,14 @@ def scientific(value, error):
     value, error = value / 10**power, error / 10**power
     first = math.floor(math.log10(error))
     digits = -first + (1 if error / 10**first < 1.95 else 0)
+    if power == 0:
+        return rf"{value:.{digits}f}\pm{error:.{digits}f}"
     return rf"({value:.{digits}f}\pm{error:.{digits}f})\times10^{{{power}}}"
 
 
 def recovery_figure(samples):
     lines = [r"""\begin{tikzpicture}
-\begin{semilogxaxis}[paper,width=0.66\textwidth,height=7.2cm,title={$T_1$ recovery for all materials},xmin=0.00007,xmax=0.7,ymin=-0.05,ymax=1.5,xlabel={Delay $t_d$ (s)},ylabel={Signal height / $A$},legend style={at={(1.02,0.5)},anchor=west,draw=none,font=\footnotesize},legend cell align=left]
+\begin{semilogxaxis}[paper,width=0.66\textwidth,height=7.2cm,title={$T_1$ recovery for all materials},xmin=0.00007,xmax=15,ymin=-0.05,ymax=1.5,xlabel={Delay $t_d$ (s)},ylabel={Signal height / $A$},legend style={at={(1.02,0.5)},anchor=west,draw=none,font=\footnotesize},legend cell align=left]
 \addlegendimage{empty legend}\addlegendentry{\hspace{1.5cm}$T_1$}"""]
     for sample, (colour, marker, name) in STYLE.items():
         r = samples[sample]
@@ -83,6 +87,8 @@ def rate_panel(samples, line, title, limits, show_unknown):
 \addlegendentry{{Linear fit}}
 \addplot[only marks,sB,mark=*,mark size=2pt,error bars/.cd,y dir=both,y explicit] coordinates {{{points}}};
 \addlegendentry{{CuSO$_4$ solutions}}
+\addplot[only marks,sW,mark=diamond*,mark size=2.5pt] coordinates {{(0,{1e3 / samples['water']['T1']:.3g})}};
+\addlegendentry{{Water}}
 """
     if show_unknown:
         text += (rf"\addplot[only marks,black,mark=star,mark size=3.5pt,thick] coordinates "

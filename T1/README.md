@@ -1,7 +1,7 @@
 # Pulsed NMR: gyromagnetic ratio and T1
 
 Data and analysis code for the gyromagnetic ratio of the proton and for the
-spin–lattice relaxation time T1 of CuSO4 solutions, glycerin and an unknown sample.
+spin–lattice relaxation time T1 of CuSO4 solutions, water, glycerin and an unknown sample.
 
 ## How to run
 
@@ -26,7 +26,7 @@ installed. Without it, it writes only the `.tex` files. The PDF files are alread
 | `data/T1_<sample>.xlsx` | Oscilloscope traces of the T1 measurement. One sheet for each delay; the delay is in the sheet name (`DT 50ms`). Columns: time (s), detector voltage (V). |
 | `data/gamma.csv` | Resonance frequency and magnetic field of the four readings. |
 | `t1_analysis.py` | Signal heights, fits of T1, errors, line and unknown concentration. Writes `results.json`. |
-| `checks.py` | Partial reversal, detector response, the line without one solution. |
+| `checks.py` | Partial reversal, detector response, the line without one point (water or a solution). |
 | `gamma.py` | Gyromagnetic ratio. |
 | `make_figures.py` | Figures. |
 
@@ -44,6 +44,7 @@ installed. Without it, it writes only the `.tex` files. The PDF files are alread
 
 | Sample | T1 (ms) |
 |---|---|
+| Water | 3430 ± 250 |
 | 0.125% | 162 ± 17 |
 | 0.25% | 64 ± 3 |
 | 0.5% | 26 ± 5 |
@@ -54,6 +55,6 @@ installed. Without it, it writes only the `.tex` files. The PDF files are alread
 | Unknown | 50 ± 3 |
 | Glycerin | 21.1 ± 1.9 |
 
-- 1/T1 = (−4.4 ± 1.0) + (82 ± 5) c, in 1/s, with c in %
-- Unknown sample: 0.30 ± 0.02 %
+- 1/T1 = (0.29 ± 0.04) + (64 ± 5) c, in 1/s, with c in % (water is the point at 0%)
+- Unknown sample: 0.31 ± 0.03 %
 - γ/2π = 42.96 ± 0.50 MHz/T
